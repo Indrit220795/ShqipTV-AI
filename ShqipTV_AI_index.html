@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ShqipTV AI - prototip i ndërfaqes për titra shqip në televizorë.">
+  <title>ShqipTV AI</title>
+  <style>
+:root{color-scheme:dark;--bg:#07121b;--panel:#102432;--line:#244353;--mint:#54e0c1;--text:#f3f8fa;--muted:#a9bdc7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 10%,#164051 0,transparent 42%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}.shell{width:min(1120px,92vw);margin:auto;padding:4vh 0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5vh}.brand{display:flex;align-items:center;gap:14px}.mark{width:54px;height:54px;border-radius:16px;background:var(--mint);color:#05202a;display:grid;place-items:center;font-weight:900;font-size:22px}.brand h1{font-size:26px;margin:0}.brand h1 em{color:var(--mint);font-style:normal}.brand p{margin:4px 0 0;color:var(--muted);font-size:14px}.pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:var(--mint);font-size:12px;letter-spacing:1px}.hero{max-width:760px}.eyebrow{color:var(--mint);font-weight:bold;letter-spacing:3px;font-size:12px}.hero h2{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:14px 0}.hero h2 span{color:var(--mint)}.intro{font-size:19px;line-height:1.5;color:var(--muted);max-width:680px}.controls{display:flex;gap:16px;margin:30px 0;flex-wrap:wrap}.controls label{display:grid;gap:9px;color:var(--muted);font-size:14px;min-width:220px}.controls select,.controls input{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:17px;min-width:220px}.actions{display:flex;gap:14px;flex-wrap:wrap}button{font-size:17px;font-weight:bold;padding:15px 22px;border-radius:11px;border:2px solid transparent;cursor:pointer}.primary{background:var(--mint);color:#05202a}.secondary{background:transparent;border-color:var(--line);color:var(--text)}button:focus,select:focus{outline:3px solid #fff;outline-offset:3px}.subtitle-card{margin-top:5vh;background:linear-gradient(135deg,#102a38,#0d1d2a);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:130px}.subtitle-head{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;letter-spacing:1.3px}.subtitle-head #status{margin-left:auto}.live-dot{width:9px;height:9px;border-radius:50%;background:#788e99}.live-dot.active{background:var(--mint);box-shadow:0 0 12px var(--mint)}#subtitle{font-size:clamp(20px,3vw,30px);line-height:1.35;text-align:center;margin:25px 0 8px}footer{display:flex;justify-content:space-between;gap:12px;margin-top:24px;color:#8198a4;font-size:12px;flex-wrap:wrap}@media(max-width:600px){.top{align-items:flex-start}.pill{font-size:10px}.controls label,.controls select,.controls input{width:100%}footer{display:grid}}
+
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="mark">SQ</span><div><h1>ShqipTV <em>AI</em></h1><p>Përkthim filmash në shqip</p></div></div>
+      <span class="pill">PROTOTIP V1</span>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">MIRË SE VINI</p>
+      <h2>Kuptoje çdo film.<br><span>Në gjuhën shqipe.</span></h2>
+      <p class="intro">Synimi: titra shqip të sinkronizuara, me zbulim automatik të gjuhës dhe përkthim me inteligjencë artificiale.</p>
+      <div class="controls">
+        <label>Gjuha burimore<select id="source"><option value="auto">Zbulim automatik</option><option>Anglisht</option><option>Gjermanisht</option><option>Frëngjisht</option><option>Italisht</option><option>Spanjisht</option><option>Turqisht</option><option>Tjetër</option></select></label>
+        <label>Përkthe në<input value="Shqip" readonly></label>
+      </div>
+      <div class="actions"><button id="demo" class="primary">Provo demonstrimin</button><button id="reset" class="secondary">Rivendos</button></div>
+    </section>
+    <section class="subtitle-card" aria-live="polite">
+      <div class="subtitle-head"><span class="live-dot"></span><strong>PARAQITJA E TITRAVE</strong><span id="status">Në pritje</span></div>
+      <p id="subtitle">Titrat e përkthyera në shqip do të shfaqen këtu.</p>
+    </section>
+    <footer><span>ShqipTV AI · Version prove</span><span>Ky demonstrim nuk përkthen ende audio reale.</span></footer>
+  </main>
+  <script>
+const demo = document.querySelector('#demo');
+const reset = document.querySelector('#reset');
+const subtitle = document.querySelector('#subtitle');
+const statusText = document.querySelector('#status');
+const dot = document.querySelector('.live-dot');
+let timer;
+
+demo.addEventListener('click', () => {
+  clearTimeout(timer);
+  statusText.textContent = 'Demonstrim';
+  dot.classList.add('active');
+  subtitle.textContent = 'Përshëndetje! Mirë se erdhe në ShqipTV AI.';
+  demo.textContent = 'Demonstrimi u aktivizua';
+});
+reset.addEventListener('click', () => {
+  clearTimeout(timer);
+  statusText.textContent = 'Në pritje';
+  dot.classList.remove('active');
+  subtitle.textContent = 'Titrat e përkthyera në shqip do të shfaqen këtu.';
+  demo.textContent = 'Provo demonstrimin';
+});
+
+</script>
+</body>
+</html>
