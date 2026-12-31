@@ -16,7 +16,9 @@
 
   <input type="file" id="srtFile" accept=".srt">
 
-  <p id="fileStatus">Zgjidh një skedar .srt</p>
+  <p id="fileStatus">Zgjidh një skedar .srt</p><h3>Paraqitja e titrave</h3>
+
+<pre id="subtitlePreview" style="white-space:pre-wrap;text-align:left;background:#222;color:white;padding:15px;border-radius:8px;max-height:300px;overflow:auto;"></pre>
 
 </div>
 
@@ -41,6 +43,7 @@ document.getElementById("srtFile").addEventListener("change", function() {
       "Titrat u ngarkuan me sukses: " + file.name;
 
     console.log(content);
+  document.getElementById("subtitlePreview").textContent = content;
 
   };
 
