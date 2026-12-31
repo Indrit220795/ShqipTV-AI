@@ -10,6 +10,55 @@
 
 </style>
 </head>
+  <script>
+
+document.getElementById("translateButton").addEventListener("click", async function () {
+
+  const file = document.getElementById("srtFile").files[0];
+
+  const status = document.getElementById("translationStatus");
+
+  const output = document.getElementById("translatedPreview");
+
+  if (!file) {
+
+    status.textContent = "Ngarko fillimisht një skedar SRT.";
+
+    return;
+
+  }
+
+  this.disabled = true;
+
+  status.textContent = "Po përkthehen titrat...";
+
+  try {
+
+    const content = await file.text();
+
+    const blocks = content.split(/\r?\n\r?\n/);
+
+    const translated = [];
+
+    for (let i = 0; i < blocks.length; i++) {
+
+      const lines = blocks[i].split(/\r?\n/);
+
+      const timeIndex = lines.findIndex(line =>
+
+        line.includes("-->")
+
+      );
+
+      if (timeIndex === -1 || !lines[timeIndex + 1]) {
+
+        translated.push(blocks[i]);
+
+        continue;
+
+      }
+
+      const subtitle = lines.slice(timeIndex + 1).
 <body> <div id="subtitle-upload" style="padding:20px;text-align:center;">
 
   <h2>Ngarko titrat e filmit</h2>
