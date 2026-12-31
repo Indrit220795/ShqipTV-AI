@@ -11,6 +11,45 @@
 </style>
 </head>
 <body>
+  <div id="subtitle-upload" style="padding:20px;text-align:center;">
+
+  <h2>Ngarko titrat e filmit</h2>
+
+  <input type="file" id="srtFile" accept=".srt">
+
+  <p id="fileStatus">Zgjidh një skedar .srt</p>
+
+</div>
+
+<script>
+
+document.getElementById("srtFile").addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  const status = document.getElementById("fileStatus");
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    const content = e.target.result;
+
+    status.textContent =
+
+      "Titrat u ngarkuan me sukses: " + file.name;
+
+    console.log(content);
+
+  };
+
+  reader.readAsText(file, "UTF-8");
+
+});
+
+</script>
   <main class="shell">
     <header class="top">
       <div class="brand"><span class="mark">SQ</span><div><h1>ShqipTV <em>AI</em></h1><p>Përkthim filmash në shqip</p></div></div>
